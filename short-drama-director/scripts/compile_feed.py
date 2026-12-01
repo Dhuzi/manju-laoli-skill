@@ -389,8 +389,21 @@ def main():
     if not args.state:
         ap.print_help()
         sys.exit(2)
-    state = json.load(open(args.state, encoding="utf-8"))
-    md = compile_project_to_feed(state)
+    # 本地补丁：缺文件 / JSON 损坏 / 锁未定 时给可读报错，不抛裸 Traceback
+    try:
+        with open(args.state, encoding="utf-8") as _f:
+            state = json.load(_f)
+    except FileNotFoundError:
+        print(f"[-] 找不到状态文件：{args.state}", file=sys.stderr)
+        sys.exit(2)
+    except json.JSONDecodeError as e:
+        print(f"[-] 状态文件不是合法 JSON：{args.state}（{e}）", file=sys.stderr)
+        sys.exit(2)
+    try:
+        md = compile_project_to_feed(state)
+    except ValueError as e:
+        print(f"[-] 装配失败：{e}", file=sys.stderr)
+        sys.exit(2)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(md)

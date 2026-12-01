@@ -20,11 +20,14 @@ def parse_feed_md(text):
         s = raw.strip()
         if not s:
             continue
-        m_seg = re.match(r"^#{1,3}\s*第\s*(\d+)\s*段|^【第\s*(\d+)\s*段", s)
+        # 本地补丁：兼容 compile_feed 产出的「## 【投喂单元 1/1 · 段1】」标题
+        m_seg = (re.match(r"^#{1,3}\s*第\s*(\d+)\s*段", s)
+                 or re.match(r"^【第\s*(\d+)\s*段", s)
+                 or re.match(r"^#{1,3}\s*【投喂单元[^】]*?段\s*(\d+)", s))
         if m_seg:
             if cur:
                 segments.append(cur)
-            seg_id = int(m_seg.group(1) or m_seg.group(2))
+            seg_id = int(next(g for g in m_seg.groups() if g))
             figs = []
             cur = {"segment": seg_id, "header": s, "fields": {}, "shots": [], "refs": figs}
             continue
@@ -94,6 +97,10 @@ def main():
     args = p.parse_args()
     txt = open(args.feed_md, encoding="utf-8").read()
     data = parse_feed_md(txt)
+    if data["segment_count"] == 0:
+        print("[-] 未解析到任何投喂单元：请检查段标题是否为「## 第1段」或「## 【投喂单元 … · 段1】」；"
+              "空包不导出（避免静默产出空 JSON/CSV）", file=sys.stderr)
+        return 1
     if args.csv:
         write_csv(data, args.csv)
         print(f"[+] 已导出逐镜 CSV: {args.csv}")
