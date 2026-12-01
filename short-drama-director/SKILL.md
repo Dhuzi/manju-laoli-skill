@@ -53,7 +53,7 @@ description: "【漫剧老李AIGC 全流程Skill · V8.2.0-SLIM 精简套装版�
 
 1. **资产层重构（`sd-asset-engine`）**：场景全面升级为 **16:9 五宫格（左 2/3 室内无剖面高角全景 + 右 1/3 纵向正面/背面/左侧/右侧四向（严禁在实拍材质图画齐腰矮墙剖面；剖面仅限方案 C/C+ 3D 白模），全图共 5 格）**，内嵌中文场景锚点坐标系与跨段全量坐标复述（`C17i`）；角色资产为**纯格式平级二选一**——**① 16:9 四格纯图板**（全身格 ≥90%、底栏声纹条 ≤6%）或 **② 3:2 八格拼版**（两者均仅管排布格式、与 I 锁画风 100% 正交解耦），并强制挂载 `character-diversity-engine.md` 四项同类排异防网红脸模板化；`color-card-and-image-models.md` 仅限唯美 2.5D/3D CG 画风按需调用。
 2. **打戏与跨段防穿帮升级（`sd-combat-engine` / `sd-real-engine` / `blooper-prevention-playbook.md` / `cross-segment-spatial-handoff.md`）**：吸收仿真人 V1.10.7 的 **F1~F7 七层打斗导演架构 + `C86` 连续定格链拦截 + `G8-HANDOFF` 跨段空间交接卡（`C83~C85`）+ `G7-MOUNT` 逐段参考图挂载表**，补齐实战四律（一手一物去鞘防双刀 / 3~4 回合防一招秒 / 坐姿提前一镜起身拔刃 / 段尾正背撤步对齐对角矢量 / 单人近景只写本扇区锚点防瞬移）。
-3. **剧本层反哺（`sd-script-engine`）**：新增 `shootability-and-pacing-v51.md`（视听可拍性四门禁 `E37~E40` + 第 1 集五步极速进场 + 女频 A/B 双轨 + L1~L4 圈层阶梯 + 优化≠改编路径消歧）与 `scripts/rolling_checkpoint.py` 抗压缩滚动状态包。
+3. **剧本层反哺（`sd-script-engine`）**：新增 `shootability-and-pacing-v51.md`（视听可拍性四门禁 `E37~E40` + 第 1 集五步极速进场 + 女频 A/B 双轨 + L1~L4 圈层阶梯 + 优化≠改编路径消歧）与 `sd-script-engine/scripts/rolling_checkpoint.py` 抗压缩滚动状态包。
 4. **弹性段长与工程闭环**：新增 `duration-and-pacing-law.md`（三档弹性段长演完即收）、锁凭证硬检 `check_locks.py`（原快捷预设套餐位已废止，改全项逐条勾选）、投喂层新增 `export_feed_bundle.py` JSON/CSV 导出器，仓库根目录新增 `run_all_checks.py`（10 项总检）与 `.github/workflows/ci.yml`。
 
 ### 上一版补丁 P14 摘要（历史 · 判据未变）

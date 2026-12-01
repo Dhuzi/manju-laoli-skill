@@ -62,7 +62,7 @@
 
 ---
 
-## 四、机检落点（G8-HANDOFF · `scripts/gate_check.py`）
+## 四、机检落点（G8-HANDOFF · `sd-feed-engine/scripts/gate_check.py`）
 
 | 子码 | 级别 | 判据 |
 |---|---|---|
